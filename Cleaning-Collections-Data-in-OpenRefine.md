@@ -5,9 +5,17 @@ The data collected in this repository was largely cleaned in OpenRefine, an open
 
 OpenRefine was a pretty natural choice:
 
-* It has tools for mostly-painless correction of encoding errors and human-borne spelling/grammar/punctuation mistakes. 
+* It ships with tools for mostly-painless correction of encoding errors and human-borne spelling/grammar/punctuation mistakes. 
 * It supports reconciliation of fields to external sources (in our case, we wanted to map our materials field to the Getty Vocabulary Program's Art & Architecture Thesaurus). 
 * Support for a variety of serialization formats, including CSV, JSON, and RDF.
+* Every action taken on a data set is recorded in a list of undoable steps.
 * A very familiar interface that presents itself as a spreadsheet.
 
+# Encoding errors, punctuation, and spacing...
+
+# Splitting Printer/Publisher info...
+
+# Reconciling...
+
+# Serializing...
 
