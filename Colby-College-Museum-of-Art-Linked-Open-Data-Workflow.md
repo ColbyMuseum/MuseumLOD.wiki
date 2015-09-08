@@ -1,0 +1,1 @@
+Workflow information for Colby College Museum of Art Linked Open Data project.
