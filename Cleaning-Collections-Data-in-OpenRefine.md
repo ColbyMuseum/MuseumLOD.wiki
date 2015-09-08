@@ -1,4 +1,4 @@
-# Cutting Through Messy Collections Data
+# In the Beginning: Messy Data
 The data collected in this repository was largely cleaned in OpenRefine, an open-source tool that bills itself a "power tool for messy data." Like many museums of its size, the CCMA's collections data had been collated over many years, by many different hands, and in a variety of formats (from Excel sheets to custom DBs, and most recently to a commercially available collections management system). This data was pretty messy: it had more than a few mis-encoded characters, a variety of data interleaved into unrelated fields, and (sometimes repeated) keystroke errors from hand data entry.   
 
 OpenRefine was a pretty natural choice:
