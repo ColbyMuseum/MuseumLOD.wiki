@@ -9,13 +9,15 @@ OpenRefine was a pretty natural choice:
 * It supports reconciliation of fields to external sources (in our case, we wanted to map our materials field to the Getty Vocabulary Program's Art & Architecture Thesaurus). 
 * Support for a variety of serialization formats, including CSV, JSON, and RDF.
 * Every action taken on a data set is recorded in a list of undoable steps.
-* A very familiar interface that presents itself as a spreadsheet.
+* A familiar interface that presents itself as a spreadsheet.
 
-# Encoding errors, punctuation, and spacing...
+# Fixing encoding errors, punctuation, and spacing.
 
-# Splitting Printer/Publisher info...
+# Splitting Printer/Publisher info.
 
-# Reconciling...
+# Reconciling.
 
-# Serializing...
+With the printers and publishers extracted into their own field, the next task was extracting possible entries from the AAT.
+
+# Serializing.
 
