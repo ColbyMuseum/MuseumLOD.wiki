@@ -25,7 +25,17 @@ With the printers and publishers extracted into their own field, the next task w
 	Drypoint in black ink on ivory laid paper; third state (of five)
 	Woodblock print
 
-OpenRefine's "Split into several columns..." command allows for a field to be split into fields by an arbitrary regex separator. These separators can use boolean logic, so split the field by "on" or "and" or "with" or ";" or ",".
+OpenRefine's "Split into several columns..." command allows for a field to be split into fields by an arbitrary regex separator. These separators can use boolean logic, we split the field into separate columns, splitting it by ";" or "," or "on" or "and" or "with." Since we wanted to remove the spaces as well, we turned this into `; |, | on | and | with | in | to `. 
+
+This gave us a few fields with potential AAT entries:
+
+ Media 1 | Media 2 | Media 3 | Media 4
+--- | --- | --- | ---
+Oil | Canvas |    |     
+Ink | Paper |     |    
+Woodcut | Rives Paper |     |     
+Drypoint | black in | ivory laid paper | third state (of five)
+Woodblock print |     |     |         
+
 
 # Serializing.
-
