@@ -1,4 +1,4 @@
-# In the Beginning: Messy Data
+# Messy Data
 The data collected in this repository was largely cleaned in OpenRefine, an open-source tool that bills itself a "power tool for messy data." Like many museums of its size, the CCMA's collections data had been collated over many years, by many different hands, and in a variety of formats (from Excel sheets to custom DBs, and most recently to a commercially available collections management system). This data was pretty messy: it had more than a few mis-encoded characters, a variety of data interleaved into unrelated fields, and (sometimes repeated) keystroke errors from hand data entry. To wit:
 
 ![Encoding errors ahoy!](link) 
@@ -17,7 +17,15 @@ OpenRefine was a pretty natural choice:
 
 # Reconciling.
 
-With the printers and publishers extracted into their own field, the next task was extracting possible entries from the AAT.
+With the printers and publishers extracted into their own field, the next task was extracting possible entries from the AAT. In general, data in the "Material and Support" field of our collections database is text in English, structured as nouns strung together with prepositions or connective punctuation:
+
+	Oil on canvas
+	Ink on Paper
+	Woodcut on Rives Paper Printer: Chip Elwell Ny Published By Peter Blum Edition, 
+	Drypoint in black ink on ivory laid paper; third state (of five)
+	Woodblock print
+
+OpenRefine's "Split into several columns..." command allows for a field to be split into fields by an arbitrary regex separator. These separators can use boolean logic, so split the field by "on" or "and" or "with" or ";" or ",".
 
 # Serializing.
 
