@@ -1,9 +1,13 @@
 # In the Beginning: Messy Data
-The data collected in this repository was largely cleaned in OpenRefine, an open-source tool that bills itself a "power tool for messy data." Like many museums of its size, the CCMA's collections data had been collated over many years, by many different hands, and in a variety of formats (from Excel sheets to custom DBs, and most recently to a commercially available collections management system). This data was pretty messy: it had more than a few mis-encoded characters, a variety of data interleaved into unrelated fields, and (sometimes repeated) keystroke errors from hand data entry.   
+The data collected in this repository was largely cleaned in OpenRefine, an open-source tool that bills itself a "power tool for messy data." Like many museums of its size, the CCMA's collections data had been collated over many years, by many different hands, and in a variety of formats (from Excel sheets to custom DBs, and most recently to a commercially available collections management system). This data was pretty messy: it had more than a few mis-encoded characters, a variety of data interleaved into unrelated fields, and (sometimes repeated) keystroke errors from hand data entry. To wit:
+
+![Encoding errors ahoy!](link) 
 
 OpenRefine was a pretty natural choice:
 
 * It has tools for mostly-painless correction of encoding errors and human-borne spelling/grammar/punctuation mistakes. 
 * It supports reconciliation of fields to external sources (in our case, we wanted to map our materials field to the Getty Vocabulary Program's Art & Architecture Thesaurus). 
 * Support for a variety of serialization formats, including CSV, JSON, and RDF.
+* A very familiar interface that presents itself as a spreadsheet.
+
 
