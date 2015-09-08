@@ -39,7 +39,7 @@ Woodblock print |     |     |
 
 If we pump these into a search of the AAT through their web portal, these are pretty good results:
 
-![We matched "Oil," and others, but not "black ink," or state information]()
+![We matched "Oil," and others, but not "black ink," or state information](link)
 
 Checking these against the search in the Getty's web portal, we got hits for "Oil," "Canvas," "Ink," "Paper," "Woodcut," "Drypoint," and "Woodblock print." But no matches for "Rives Paper," "black ink," "ivory laid paper," or "third state (of five)." Once we hooked up OpenRefine to reconcile.py, a local service for reconciling against the GVP, these matches can already be turned into AAT mappings:
 
