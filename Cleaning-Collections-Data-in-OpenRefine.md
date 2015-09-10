@@ -39,6 +39,11 @@ For misspellings, we used OpenRefine's clustering to group entires with similar 
 
 # Splitting Printer/Publisher info.
 
+We were fortunate to find that some of our works on paper that were printed carried information about their printers and publishers. This data had been interleaved into the "Media and Support" field with a simple scheme of "Printer:" and/or "Published by" tacked onto the end of the material description. We split this column, first using a separator of " Printer: ", and then again with a separator of "Published by ", which gave us three columns:
+
+Media 1 | Media 2 | Media 3
+
+   
 # Reconciling.
 
 With the printers and publishers extracted into their own field, the next task was extracting possible entries from the AAT. In general, data in the "Material and Support" field of our collections database is text in English, structured as nouns strung together with prepositions or connective punctuation:
