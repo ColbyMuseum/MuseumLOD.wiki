@@ -27,6 +27,16 @@ Encoding errors and misspellings were where OpenRefine really began to shine. Op
 
 ![OpenRefine's "Unicode char-code facet"](link)
 
+As you can see from this image, the character code facet does not tell the user directly if there are encoding errors. For example, in our dataset `é` rendered as `√©`, which for certain objects might actually be the intended character. But for [this Whistler object](http://www.colby.edu/museum/?s=%20whistler&obj=/Obj562?sid=335&x=12199), the material description `Etching in black ink on dark yellow Japanese paper laid down on off-white wove paper (chine coll√©); fourth state (of seven)` should clearly be `chine collé`. This is registered by the char-code facet as a character far out of the range of the others:
+
+![Char-code facet for '√©'](link)
+
+As our collections data is stored entirely in roman characters, this will generally mean that out-of-range character codes are mis-encoded. In the first phase of this project, we then replaced these characters by hand, but future phases use these language and character constraints to replace these characters automatically.
+
+For misspellings, we used OpenRefine's clustering to group entires with similar "fingerprints" (i.e., a selectable hashing function) and mass-edit these entires into tidy, normalized groups:
+
+![Clustering in OpenRefine](link)   
+
 # Splitting Printer/Publisher info.
 
 # Reconciling.
