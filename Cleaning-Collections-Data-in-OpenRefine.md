@@ -3,7 +3,7 @@ The data collected in this repository has been cleaned in [OpenRefine](http://op
 
 Like many museums of its size, the CCMA's [collections data](http://www.colby.edu/museum/?s) had been collated over many years, by many different hands, and in a variety of formats (from Excel sheets to a custom databases, and most recently to a commercial collections management system). This data was pretty messy: it had more than a few mis-encoded characters, a variety of data interleaved into unrelated fields (primarily printer, publisher, and state information in the "Media" field), and keystroke errors from data entry by hand. To wit:
 
-![Encoding errors ahoy!](link) 
+![Encoding errors ahoy!](https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/encodingErrors.png) 
 
 OpenRefine was a pretty natural choice:
 
@@ -15,34 +15,31 @@ OpenRefine was a pretty natural choice:
 
 # Fixing encoding errors, punctuation, and spacing.
 
-Looking at the data exported from our database, we had mis-encoded characters, misspelled words, repeated whitespace characters, and various capitalization schemes:
+In the data (as it was exported from our database), we had mis-encoded characters, misspelled words, repeated whitespace characters, and various capitalization schemes. After we deployed [OpenRefine](http://openrefine.org), most of these problems were pretty easy to detect. Whitespace and capitalization issues were already covered by OpenRefine's list of "Common transforms": 
 
-![Encoding errors, misspellings, repeated whitespace, capitalization errors](link)
+![OpenRefine's "Common Transforms" menu](https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/commonTransforms.png)
 
-After we deployed [OpenRefine](http://openrefine.org), most of these problems were pretty easy to detect. Whitespace and capitalization issues were already covered by OpenRefine's list of "Common transforms": 
+Encoding errors and misspellings were where OpenRefine really began to shine. OpenRefine lets users define nearly any facet they choose, and offers a "Unicode char-code facet" under its "Customized Facets" menu:
 
-![OpenRefine's "Common Transforms" menu](link)
+![OpenRefine's "Customized Facet / Unicode char-code facet"](https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/customizedFacets.png)
+!["Unicode char-code facet" of Display Titles](https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/unicodeFacet.png)
 
-Encoding errors and misspellings were where OpenRefine really began to shine. OpenRefine lets users define nearly any facet they choose, and offers a "Unicode char-code facet" under its "Custom Facets" menu:
+As you can see from this image, the character code facet does not tell the user directly if there are encoding errors. For example, in our dataset `à` is rendered as `√†`. Perhaps there is a dataset (internet art objects, maybe?) where `√†` is a legal character, but not here.  But for [this Whistler object](http://www.colby.edu/museum/?s=%20trois%20sous&obj=Obj11?sid=704&x=17657), the title `Soupe √† Trois Sous` should clearly be `Soupe à Trois Sous`. This is registered by the char-code facet as a character far out of the range of the others.
 
-![OpenRefine's "Unicode char-code facet"](link)
-
-As you can see from this image, the character code facet does not tell the user directly if there are encoding errors. For example, in our dataset `é` rendered as `√©`, which for certain objects might actually be the intended character. But for [this Whistler object](http://www.colby.edu/museum/?s=%20whistler&obj=/Obj562?sid=335&x=12199), the material description `Etching in black ink on dark yellow Japanese paper laid down on off-white wove paper (chine coll√©); fourth state (of seven)` should clearly be `chine collé`. This is registered by the char-code facet as a character far out of the range of the others:
-
-![Char-code facet for '√©'](link)
-
-As our collections data is stored entirely in roman characters, this will generally mean that out-of-range character codes are mis-encoded. In the first phase of this project, we then replaced these characters by hand, but future phases use these language and character constraints to replace these characters automatically.
+As our collections data is stored entirely in roman characters (accented or not), this will generally mean that out-of-range character codes are mis-encoded. In the first phase of this project, we then replaced these characters by hand, but future phases use these language and character constraints to replace these characters automatically.
 
 For misspellings, we used OpenRefine's clustering to group entires with similar "fingerprints" (i.e., a selectable hashing function) and mass-edit these entires into tidy, normalized groups:
 
-![Clustering in OpenRefine](link)   
+![Clustering in OpenRefine](https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/clusteringTool.png)   
 
 # Splitting Printer/Publisher info.
 
 We were fortunate to find that some of our works on paper that were printed carried information about their printers and publishers. This data had been interleaved into the "Media and Support" field with a simple scheme of "Printer:" and/or "Published by" tacked onto the end of the material description. We split this column, first using a separator of " Printer: ", and then again with a separator of "Published by ", which gave us three columns:
 
-Media 1 | Media 2 | Media 3
-
+Media 1 | Printer | Publisher
+Woodcut, in yellow on Paper: Hosho | John C. Erickson, Ny | Ar
+Woodcut, 13 colors on Echizen-Kozo Paper | Tadashi Toda Carved B : Shunzo |
+Woodcut on Rives Paper | Chip Elwell Ny | Peter Blum Edition,
    
 # Reconciling.
 
