@@ -72,4 +72,20 @@ If we pump these into a search of the AAT through their web portal, these are pr
 
 Checking these against the search in the Getty's web portal, we got hits for "Oil," "Canvas," "Ink," "Paper," "Woodcut," "Drypoint," and "Woodblock print." But no matches for "Rives Paper," "black ink," "ivory laid paper," or "third state (of five)." Once we hooked up OpenRefine to reconcile.py, a local service for reconciling against the GVP, these matches can already be turned into AAT mappings:
 
+![Selecting reconciliation candiadtes.](link)
+
+These results still need to be confirmed by a human, either by clicking the single check-mark to confirm the candidate for just this entry, or by clicking the double check-marks to confirm this candidate for all entries. After going through the dataset a few times to correct and ammend media entries so that they match AAT entries in the Getty Vocabs, this dataset is pretty clean and ready to be released.
+
 # Serializing.
+
+Having decided at the beginning of the project that our first release would be as JSON and CSV, the final step was making the columns take the correct field names and export. OpenRefine made this process impossibly easy by natively supporting CSV exports (including with proper escaping of fields with commas!) and supporting JSON as a "template export."
+
+![Template exporting lets us spit out data as JSON](link)
+
+This data is ready to be released!
+
+For more information about the Colby College Museum of Art dataset, check out the rest of the wiki:
+
+* [Our workflow for data releases](https://github.com/ColbyMuseum/MuseumLOD/wiki/Colby-College-Museum-of-Art-Linked-Open-Data-Workflow) and a projected workflow for efficiently transforming this data into Linked Open Data.
+* [Our goals for using Linked Open Data](https://github.com/ColbyMuseum/MuseumLOD/wiki/Linked-Open-Data-for-Academic-Museums) at the Colby College Museum of Art.
+* [Documentation for reconcile.py](https://github.com/ColbyMuseum/MuseumLOD/wiki/reconcile.py), a simple tool for reconciling material descriptions to the Getty Vocabulary Program.
