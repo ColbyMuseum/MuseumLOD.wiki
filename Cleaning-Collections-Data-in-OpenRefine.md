@@ -61,15 +61,18 @@ Oil | Canvas |    |
 Ink | Paper |     |    
 Woodcut | Rives Paper |     |     
 Drypoint | black ink | ivory laid paper | third state (of five)
-Woodblock print |     |     |         
+Woodblock | paper |     |         
 
 If we pump these into a search of the AAT through their web portal, these are pretty good results:
 
-![We matched "Oil," and others, but not "black ink," or state information](link)
+![We matched "Oil," and others, but not "black ink," or state information](https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/firstReconcile.png)
 
 Checking these against the search in the Getty's web portal, we got hits for "Oil," "Canvas," "Ink," "Paper," "Woodcut," "Drypoint," and "Woodblock print." But no matches for "Rives Paper," "black ink," "ivory laid paper," or "third state (of five)." Once we hooked up OpenRefine to reconcile.py, a local service for reconciling against the GVP, these matches can already be turned into AAT mappings:
 
-![Selecting reconciliation candiadtes.](link)
+Media 1 | Media 2 | Media 3 |
+oil paint (paint) AAT:(300015050) | canvas AAT:(300014078) |	
+ink AAT:(300015012) | paper (fiber product) AAT:(300014109)|	
+woodcuts (prints) AAT:(300041405) | ink AAT:(300015012) | paper (fiber product) AAT:(300014109)  
 
 These results still need to be confirmed by a human, either by clicking the single check-mark to confirm the candidate for just this entry, or by clicking the double check-marks to confirm this candidate for all entries. After going through the dataset a few times to correct and ammend media entries so that they match AAT entries in the Getty Vocabs, this dataset is pretty clean and ready to be released.
 
@@ -77,7 +80,7 @@ These results still need to be confirmed by a human, either by clicking the sing
 
 Having decided at the beginning of the project that our first release would be as JSON and CSV, the final step was making the columns take the correct field names and export. OpenRefine made this process impossibly easy by natively supporting CSV exports (including with proper escaping of fields with commas!) and supporting JSON as a "template export."
 
-![Template exporting lets us spit out data as JSON](link)
+![Template exporting lets us spit out data as JSON]((https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/templatingExporter.png)
 
 This data is ready to be released!
 
