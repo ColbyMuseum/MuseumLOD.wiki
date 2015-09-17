@@ -80,7 +80,7 @@ These results still need to be confirmed by a human, either by clicking the sing
 
 Having decided at the beginning of the project that our first release would be as JSON and CSV, the final step was making the columns take the correct field names and export. OpenRefine made this process impossibly easy by natively supporting CSV exports (including with proper escaping of fields with commas!) and supporting JSON as a "template export."
 
-![Template exporting lets us spit out data as JSON]((https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/templatingExporter.png)
+![Template exporting lets us spit out data as JSON](https://github.com/ColbyMuseum/MuseumLOD/blob/master/img/templatingExporter.png)
 
 This data is ready to be released!
 
